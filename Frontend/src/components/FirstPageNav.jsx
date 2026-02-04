@@ -1,0 +1,67 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import "./Navbar.css";
+import { useNavigate } from "react-router-dom";
+
+export default function FirstPageNav() {
+  let navivagte = useNavigate();
+
+  let register = () => {
+    localStorage.removeItem("userinfo");
+    localStorage.clear();
+    navivagte("/register");
+  };
+
+  return (
+    <div>
+      <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            EMS
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <Link to="/home" className="nav-link">
+                  Home
+                </Link>
+              </li>
+              <li class="nav-item">
+                <Link to="/contactus" className="nav-link">
+                  Contact Us
+                </Link>
+              </li>
+              <li class="nav-item">
+                <Link to="/aboutus" className="nav-link">
+                  About Us
+                </Link>
+              </li>
+              <li class="nav-item">
+                <Link to="/services" className="nav-link">
+                  Our Services
+                </Link>
+              </li>
+
+              <li class="nav-item">
+                <button className="nav-link btn btn-danger" onClick={register}>
+                  SignUp/LogIn
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  );
+}
